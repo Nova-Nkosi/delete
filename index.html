@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charlie's Burger Joint</title>
+    <meta name="description" content="A place where we laugh, FIGHT, vent, but most importantly, learn.">
+    <link rel="stylesheet" href="assets/style.css">
+    <style>
+        .error-msg { display: none; color: #D32F2F; font-size: 0.9rem; margin-bottom: 20px; text-align: center; }
+        .success-msg { display: none; color: var(--accent-forest); font-size: 0.9rem; margin-bottom: 20px; text-align: center; font-weight: bold; }
+        .toggle-links { display: flex; justify-content: center; margin-top: 24px; font-size: 0.95rem; }
+        .toggle-links a { color: var(--accent-indigo); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+        .confession-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+        #logout-btn { background: transparent; border: 1px solid rgba(30, 58, 47, 0.2); color: var(--text-muted); padding: 10px 20px; border-radius: 20px; font-family: var(--font-body); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: all 0.3s ease; }
+        #logout-btn:hover { border-color: var(--accent-indigo); color: var(--accent-indigo); }
+        .post-box { background: var(--surface-white); border: 1px solid rgba(30, 58, 47, 0.15); padding: 32px; border-radius: 16px; margin-bottom: 48px; box-shadow: var(--shadow-soft); }
+        .upload-box { background: var(--surface-white); border: 1px dashed rgba(30, 58, 47, 0.3); border-radius: 16px; padding: 40px; margin-top: 48px; text-align: center; }
+        .contact-grid { display: grid; grid-template-columns: 1fr; gap: 40px; margin-top: 48px; }
+        .whatsapp { background: var(--surface-white); border: 1px solid rgba(30, 58, 47, 0.15); border-radius: 16px; padding: 40px; display: flex; flex-direction: column; justify-content: center; box-shadow: var(--shadow-soft); }
+        .whatsapp a { color: var(--accent-indigo); font-family: var(--font-heading); font-size: 1.2rem; font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--accent-indigo); padding-bottom: 4px; align-self: flex-start; transition: color 0.3s ease; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-orbs" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="topbar">
+        <div class="wrap">
+            <a class="brand" onclick="navigate('home')">Charlie's</a>
+            <button class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="overlay">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+
+    <nav class="overlay" id="overlay" aria-label="Main menu">
+        <a onclick="navigate('home')" id="nav-home" class="active">Home</a>
+        <a onclick="navigate('what-is')" id="nav-what-is">What is Charlie's Burger Joint?</a>
+        <a onclick="navigate('members')" id="nav-members">Member List</a>
+        <a onclick="navigate('calendar')" id="nav-calendar">Group Calendar</a>
+        <a onclick="navigate('photos')" id="nav-photos">Photo Booth</a>
+        <a onclick="navigate('facts')" id="nav-facts">#DidYouKnow</a>
+        <a onclick="navigate('locations')" id="nav-locations">Locations</a>
+        <a onclick="navigate('contact')" id="nav-contact">Contact Us</a>
+        <a onclick="navigate('login')" id="nav-login">Loyalty Club</a>
+    </nav>
+
+    <!-- HOME -->
+    <div id="page-home" class="page-section active">
+        <header class="page-head">
+            <svg viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 62c0-18 17-32 38-32s38 14 38 32"/><path d="M18 62h84"/><path d="M24 74h72"/><path d="M30 62v12M60 62v12M90 62v12"/><path d="M40 20c0-4 4-4 4-8M60 16c0-4 4-4 4-8M80 20c0-4 4-4 4-8"/>
+            </svg>
+            <h1>Charlie's<br>Burger Joint</h1>
+            <p class="lead" style="margin: 24px auto 0; font-style: italic;">A place where we laugh, <strong>FIGHT</strong>, vent, but most importantly, learn.</p>
+        </header>
+        <main>
+            <section style="border-top: none; text-align: center; padding-bottom: 80px;">
+                <div class="wrap"><a onclick="navigate('what-is')" class="btn-primary" style="display: inline-block; width: auto; text-decoration: none;">Come on in &rarr;</a></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- WHAT IS -->
+    <div id="page-what-is" class="page-section">
+        <header class="page-head"><p class="kicker">01 &mdash; The House</p><h1>What is<br>Charlie's?</h1></header>
+        <main>
+            <section style="border-top: none;"><div class="wrap"><h2>A little diner with no menu prices</h2><p class="lead">Charlie's isn't a real restaurant. It's ten people who found each other, pulled up chairs, and made a table. Some nights we laugh until it hurts. Some nights we FIGHT and make up. Some nights we just vent. Every night, somehow, we learn something. This is our corner of the internet &mdash; text only, warm as a booth by the window.</p></div></section>
+            <section><div class="wrap"><p class="kicker">The Menu</p><h2>What's cooking</h2><p class="lead">Four things on the menu, always available.</p>
+                <div class="menu-grid">
+                    <div class="menu-item"><h3>The Laugh</h3><p class="sub">Starter &middot; Served loud</p><p>Inside jokes, nonsense, the thing that made Sbosh spit out his drink.</p><div class="dotted"></div><p class="price">ON THE HOUSE</p></div>
+                    <div class="menu-item"><h3>The FIGHT</h3><p class="sub">House special &middot; Served hot</p><p>We disagree. We go at it. Then Max steps in, and we order another round.</p><div class="dotted"></div><p class="price">COMES WITH A MEDIATOR</p></div>
+                    <div class="menu-item"><h3>The Vent</h3><p class="sub">Comfort food &middot; Bottomless</p><p>Say it. We'll listen. Bans will nod quietly and somehow get it.</p><div class="dotted"></div><p class="price">ALWAYS IN STOCK</p></div>
+                    <div class="menu-item"><h3>The Learn</h3><p class="sub">Daily plate &middot; Most important</p><p>Nova knows the answer. Buhle is between deadlines. We all walk out a little smarter.</p><div class="dotted"></div><p class="price">THE REASON WE'RE HERE</p></div>
+                </div>
+            </div></section>
+            <section><div class="wrap"><p class="kicker">House Rules</p><h2>The fine print</h2>
+                <ol style="list-style: none; margin-top: 32px; max-width: 640px;">
+                    <li style="padding: 20px 0 20px 64px; border-bottom: 1px solid rgba(30, 58, 47, 0.1);"><strong style="display: block; font-family: var(--font-heading); font-size: 1.2rem; margin-bottom: 4px; font-weight: 600;">Laugh first.</strong><span style="font-size: 1rem; color: var(--text-muted);">Nothing here is that serious. Start with the joke.</span></li>
+                    <li style="padding: 20px 0 20px 64px; border-bottom: 1px solid rgba(30, 58, 47, 0.1);"><strong style="display: block; font-family: var(--font-heading); font-size: 1.2rem; margin-bottom: 4px; font-weight: 600;">Fight fair.</strong><span style="font-size: 1rem; color: var(--text-muted);">We go at it, but we come back to the table. Max is watching.</span></li>
+                    <li style="padding: 20px 0 20px 64px; border-bottom: 1px solid rgba(30, 58, 47, 0.1);"><strong style="display: block; font-family: var(--font-heading); font-size: 1.2rem; margin-bottom: 4px; font-weight: 600;">Vent freely.</strong><span style="font-size: 1rem; color: var(--text-muted);">Say it out loud. Someone will get it.</span></li>
+                    <li style="padding: 20px 0 20px 64px; border-bottom: 1px solid rgba(30, 58, 47, 0.1);"><strong style="display: block; font-family: var(--font-heading); font-size: 1.2rem; margin-bottom: 4px; font-weight: 600;">Learn always.</strong><span style="font-size: 1rem; color: var(--text-muted);">We're here for the jokes, but we leave smarter.</span></li>
+                    <li style="padding: 20px 0 20px 64px; border-bottom: none;"><strong style="display: block; font-family: var(--font-heading); font-size: 1.2rem; margin-bottom: 4px; font-weight: 600;">No deadbeats at the door.</strong><span style="font-size: 1rem; color: var(--text-muted);">Buhle and Sbosh are the exception. They're family.</span></li>
+                </ol>
+            </div></section>
+        </main>
+    </div>
+
+    <!-- MEMBERS -->
+    <div id="page-members" class="page-section">
+        <header class="page-head"><p class="kicker">02 &mdash; The Regulars</p><h1>Member List</h1><p class="lead" style="margin: 16px auto 0;">Ten regulars. Tap a name for the full file.</p></header>
+        <main>
+            <section style="border-top: none;"><div class="wrap"><div class="member-grid">
+                <a class="member-chip" onclick="navigate('profile', 'nova')"><p class="nick">Nova</p><p class="full">Nhlakanipho Nkosi-Jones</p></a>
+                <a class="member-chip" onclick="navigate('profile', 'max')"><p class="nick">Max</p><p class="full">Lethabo</p></a>
+                <a class="member-chip" onclick="navigate('profile', 'bans')"><p class="nick">Bans</p><p class="full">Banele &middot; Dashy</p></a>
+                <a class="member-chip" onclick="navigate('profile', 'beetroot')"><p class="nick">Beetroot</p><p class="full">Mbulelo</p></a>
+                <a class="member-chip" onclick="navigate('profile', 'siphamandla')"><p class="nick">Siphamandla</p><p class="full">&nbsp;</p></a>
+                <a class="member-chip" onclick="navigate('profile', 'lebo')"><p class="nick">Lebo</p><p class="full">Remolebogile Maseko</p></a>
+                <a class="member-chip" onclick="navigate('profile', 'kiki')"><p class="nick">Kiki</p><p class="full">Keatlegile</p></a>
+                <a class="member-chip" onclick="navigate('profile', 'dio')"><p class="nick">Dio</p><p class="full">Brendon</p></a>
+                <a class="member-chip" onclick="navigate('profile', 'buhle')"><p class="nick">Buhle</p><p class="full">&nbsp;</p></a>
+                <a class="member-chip" onclick="navigate('profile', 'sbosh')"><p class="nick">Sbosh</p><p class="full">&nbsp;</p></a>
+            </div></div></section>
+        </main>
+    </div>
+
+    <!-- PROFILE VIEWER (Dynamic) -->
+    <div id="page-profile" class="page-section">
+        <header class="page-head">
+            <div class="monogram" id="prof-monogram" style="margin: 0 auto 24px;"></div>
+            <p class="kicker">The Regulars</p>
+            <h1 id="prof-nick"></h1>
+            <p class="lead" id="prof-full"></p>
+        </header>
+        <main>
+            <section style="border-top: none; padding-top: 0;">
+                <div class="wrap" style="max-width: 700px;">
+                    <div class="card">
+                        <p class="bio" id="prof-bio" style="font-size: 1.15rem; line-height: 1.8;"></p>
+                        <p class="order" id="prof-order"></p>
+                    </div>
+                    <div style="text-align: center; margin-top: 48px;">
+                        <a onclick="navigate('members')" class="btn-primary" style="display: inline-block; width: auto; text-decoration: none; padding: 14px 28px; cursor: pointer;">&larr; Back to the Directory</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- CALENDAR -->
+    <div id="page-calendar" class="page-section">
+        <header class="page-head"><p class="kicker">04 &mdash; The Calendar</p><h1>Birthdays</h1><p class="lead" style="margin: 16px auto 0;">The days we bring cake to the table.</p></header>
+        <main>
+            <section style="border-top: none;"><div class="wrap">
+                <div class="countdown-container">
+                    <p class="countdown-title">Countdown to the next birthday</p>
+                    <p class="countdown-name" id="next-bday-name">Calculating...</p>
+                    <div class="timer" id="timer">
+                        <div class="timer-block"><span class="timer-num" id="days">00</span><span class="timer-label">Days</span></div>
+                        <div class="timer-block"><span class="timer-num" id="hours">00</span><span class="timer-label">Hours</span></div>
+                        <div class="timer-block"><span class="timer-num" id="mins">00</span><span class="timer-label">Mins</span></div>
+                        <div class="timer-block"><span class="timer-num" id="secs">00</span><span class="timer-label">Secs</span></div>
+                    </div>
+                </div>
+                <div class="month"><h3>January</h3>
+                    <div class="bday"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M12 12V8M12 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="M8 12V9M8 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="M16 12V9M16 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/></svg><span class="date">07 Jan</span><span class="who">Beetroot</span></div>
+                    <div class="bday"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M12 12V8M12 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="M8 12V9M8 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="M16 12V9M16 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/></svg><span class="date">29 Jan</span><span class="who">Sbosh</span></div>
+                </div>
+                <div class="month"><h3>March</h3>
+                    <div class="bday"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M12 12V8M12 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="M8 12V9M8 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="M16 12V9M16 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/></svg><span class="date">03 Mar</span><span class="who">Max</span></div>
+                </div>
+                <div class="month"><h3>July</h3>
+                    <div class="bday"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M12 12V8M12 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="M8 12V9M8 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="M16 12V9M16 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/></svg><span class="date">18 Jul</span><span class="who">Buhle</span></div>
+                </div>
+                <div class="month"><h3>September</h3>
+                    <div class="bday"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M12 12V8M12 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="M8 12V9M8 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="M16 12V9M16 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/></svg><span class="date">11 Sep</span><span class="who">Siphamandla</span></div>
+                    <div class="bday"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M12 12V8M12 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="M8 12V9M8 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="M16 12V9M16 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/></svg><span class="date">14 Sep</span><span class="who">Dio</span></div>
+                    <div class="bday"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M12 12V8M12 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="M8 12V9M8 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="M16 12V9M16 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/></svg><span class="date">16 Sep</span><span class="who">Kiki</span></div>
+                </div>
+                <div class="month"><h3>November</h3>
+                    <div class="bday"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M12 12V8M12 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="M8 12V9M8 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="M16 12V9M16 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/></svg><span class="date">09 Nov</span><span class="who">Lebo</span></div>
+                    <div class="bday"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M12 12V8M12 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="M8 12V9M8 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="M16 12V9M16 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/></svg><span class="date">11 Nov</span><span class="who">Nova</span></div>
+                </div>
+            </div></section>
+        </main>
+    </div>
+
+    <!-- PHOTOS -->
+    <div id="page-photos" class="page-section">
+        <header class="page-head"><p class="kicker">The Living Room</p><h1>Photo Booth</h1><p class="lead" style="margin: 16px auto 0;">Polaroids from the table.</p></header>
+        <main>
+            <section style="border-top: none;"><div class="wrap">
+                <div id="loading-memories" style="text-align: center; padding: 40px; font-style: italic; color: var(--text-muted);">Loading memories...</div>
+                <div class="polaroid-grid" id="memory-grid"></div>
+                <div class="upload-box" id="upload-box" style="display: none;">
+                    <h3 style="font-family: var(--font-heading); font-size: 1.4rem; margin-bottom: 8px;">Pin a new memory</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 24px;">You must be logged into the Loyalty Club to post.</p>
+                    <label style="text-align: left;">Caption</label>
+                    <input type="text" id="memory-title" placeholder="What's the story?">
+                    <label style="text-align: left;">Choose Image</label>
+                    <input type="file" id="memory-image" accept="image/*" style="background: transparent; border: none; padding-left: 0; margin-bottom: 24px;">
+                    <button type="button" id="upload-btn">Pin to the Wall</button>
+                    <p id="upload-msg" style="margin-top: 16px; font-size: 0.9rem; color: var(--accent-forest); font-weight: bold;"></p>
+                </div>
+            </div></section>
+        </main>
+    </div>
+
+    <!-- FACTS -->
+    <div id="page-facts" class="page-section">
+        <header class="page-head"><p class="kicker">The Bulletin Board</p><h1>#DidYouKnow</h1><p class="lead" style="margin: 16px auto 0;">Random facts, weird trivia, and things we just learned.</p></header>
+        <main>
+            <section style="border-top: none;"><div class="wrap">
+                <div id="loading-facts" style="text-align: center; padding: 40px; font-style: italic; color: var(--text-muted);">Loading facts...</div>
+                <div id="facts-area" style="display: none;">
+                    <div class="post-box">
+                        <label for="new-fact">Drop a random fact</label>
+                        <textarea id="new-fact" placeholder="e.g. Honey never spoils..." style="margin-bottom: 16px;"></textarea>
+                        <button type="button" id="submit-fact-btn">Post Fact</button>
+                    </div>
+                    <div id="list-area"></div>
+                </div>
+            </div></section>
+        </main>
+    </div>
+
+    <!-- LOCATIONS -->
+    <div id="page-locations" class="page-section">
+        <header class="page-head"><p class="kicker">05 &mdash; The Map</p><h1>Locations</h1><p class="lead" style="margin: 16px auto 0;">Where the regulars call home.</p></header>
+        <main>
+            <section style="border-top: none;"><div class="wrap"><div class="locations-grid">
+                <div class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><div><p class="name">Nova</p><p class="place">Johannesburg, Gauteng</p></div></div>
+                <div class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><div><p class="name">Max</p><p class="place">Burgersfort, Limpopo</p></div></div>
+                <div class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><div><p class="name">Lebo</p><p class="place">Pretoria, Gauteng</p></div></div>
+                <div class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><div><p class="name">Kiki</p><p class="place">Mamelodi, Gauteng</p></div></div>
+                <div class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><div><p class="name">Bans</p><p class="place">Durban, KZN</p></div></div>
+                <div class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><div><p class="name">Dio</p><p class="place">Durban, KZN</p></div></div>
+                <div class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><div><p class="name">Sbosh</p><p class="place">Johannesburg, Gauteng</p></div></div>
+                <div class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><div><p class="name">Buhle</p><p class="place">Somewhere in the East Rand</p></div></div>
+                <div class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><div><p class="name">Beetroot</p><p class="place">Johannesburg, Gauteng</p></div></div>
+                <div class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><div><p class="name">Siphamandla</p><p class="place">Bulawayo</p></div></div>
+            </div></div></section>
+        </main>
+    </div>
+
+    <!-- CONTACT -->
+    <div id="page-contact" class="page-section">
+        <header class="page-head"><p class="kicker">06 &mdash; Find Us</p><h1>Contact Us</h1><p class="lead" style="margin: 16px auto 0;">The diner's always open. Drop us a note, or message us directly.</p></header>
+        <main>
+            <section style="border-top: none;"><div class="wrap">
+                <div class="contact-grid">
+                    <div class="whatsapp">
+                        <p class="kicker" style="color: var(--accent-forest);">The Chalkboard</p>
+                        <p style="font-size: 1.2rem; margin-bottom: 16px; color: var(--text-main);">Charlie's Burger Joint on WhatsApp, eMzansi</p>
+                        <a href="https://chat.whatsapp.com/EF4ZxhRUJwh12N1PX7oGYJ?s=cl&p=a&iam=2" target="_blank" rel="noopener">Message us directly &rarr;</a>
+                    </div>
+                    <form action="https://formspree.io/f/mnpdworp" method="POST">
+                        <h3>The order slip</h3>
+                        <p class="formnote">Your details stay between us.</p>
+                        <label>Name</label><input type="text" name="name" required placeholder="e.g. Nova">
+                        <label>Email (optional)</label><input type="email" name="email" placeholder="you@example.com">
+                        <label>What's your usual order?</label><input type="text" name="usual_order" placeholder="e.g. the Vent, extra cheese">
+                        <label>What's on your mind?</label><textarea name="message" required placeholder="Write your message here..."></textarea>
+                        <button type="submit">Send it over</button>
+                    </form>
+                </div>
+            </div></section>
+        </main>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="page-login" class="page-section">
+        <header class="page-head"><p class="kicker">Members Only</p><h1>The Loyalty Club</h1><p class="lead" style="margin: 16px auto 0;">Log in to access the private diary.</p></header>
+        <main>
+            <div class="wrap">
+                <div class="login-container">
+                    <h3 id="form-title">Log In</h3>
+                    <p id="login-error" class="error-msg"></p>
+                    <p id="login-success" class="success-msg"></p>
+                    <form onsubmit="event.preventDefault();">
+                        <label>Email</label><input type="email" id="login-email" placeholder="you@example.com" required>
+                        <div id="confirm-email-field" style="display: none;"><label>Confirm Email</label><input type="email" id="login-confirm-email" placeholder="you@example.com"></div>
+                        <label>Password</label><input type="password" id="login-password" placeholder="••••••••" required>
+                        <button type="button" id="login-action-btn" style="margin-top: 8px;">Enter</button>
+                    </form>
+                    <div class="toggle-links"><a id="login-toggle-link">Need an account? Sign up</a></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- CONFESSIONS -->
+    <div id="page-confessions" class="page-section">
+        <header class="page-head"><p class="kicker">Private Area</p><h1>The Diary</h1><p class="lead" style="margin: 16px auto 0;">Anonymous thoughts, confessions, and secrets.</p></header>
+        <main>
+            <div class="wrap">
+                <div id="confessions-loading" style="text-align: center; padding: 40px; font-style: italic; color: var(--text-muted);">Checking your ID...</div>
+                <div id="confessions-area" style="display: none;">
+                    <div class="confession-header">
+                        <h2 style="margin: 0; font-size: 1.6rem; color: var(--text-main); font-family: var(--font-heading);">Recent Entries</h2>
+                        <button id="logout-btn">Log out</button>
+                    </div>
+                    <div class="post-box">
+                        <label>Drop a secret (Anonymous)</label>
+                        <textarea id="new-confession" placeholder="What's on your mind?..." style="margin-bottom: 20px;"></textarea>
+                        <button type="button" id="submit-confession-btn">Post Confession</button>
+                    </div>
+                    <div id="confessions-list"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <div class="wrap"><p>Developed by Nova, 2026</p></div>
+    </footer>
+
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script>
+        // --- 1. HAMBURGER MENU & SPA NAVIGATION ---
+        var btn = document.querySelector('.hamburger');
+        var overlay = document.getElementById('overlay');
+        
+        if (btn && overlay) {
+            btn.addEventListener('click', function() {
+                var isOpen = btn.getAttribute('aria-expanded') === 'true';
+                btn.setAttribute('aria-expanded', !isOpen);
+                overlay.classList.toggle('open', !isOpen);
+                document.body.style.overflow = !isOpen ? 'hidden' : '';
+            });
+        }
+
+        var profilesData = {
+            nova: { nick: 'Nova', full: 'Nhlakanipho Nkosi-Jones', bio: "The boss baby. Not as cool, calm and collected as he'd like to be — lol — but calming by nature, high 7/10 times. The knowledgeable one, a talented all-rounder, and the guy you go to when nobody else knows the answer.", order: "Order: the Learn, with a side of quiet authority." },
+            max: { nick: 'Max', full: 'Lethabo', bio: "The mediator. The one who steps in when the FIGHT gets loud and somehow gets everyone talking again — the calm middle seat at the table.", order: "Order: whatever everyone else is having, so no one feels left out." },
+            bans: { nick: 'Bans', full: 'Banele · Dashy', bio: "The misunderstood one. Reads as the quiet type until you actually get to know him — then the depth shows up.", order: "Order: the Vent, no explanation given." },
+            beetroot: { nick: 'Beetroot', full: 'Mbulelo', bio: "Our favourite vegetable — except this one isn't the one we eat. Random, fun, and unpredictable in the best way.", order: "Order: a little bit of everything off the menu." },
+            siphamandla: { nick: 'Siphamandla', full: '', bio: "Ngwana Mzilikazi. The dude who mysteriously found himself as the sole Zimbabwean in a group of diverse South Africans. Appears masculine but is firmly in his soft boy era.", order: "Order: comfort food, made with love." },
+            lebo: { nick: 'Lebo', full: 'Remolebogile Maseko', bio: "The parent. Lowkey instigator but fun to be around — a little bossy, and (mostly) right about it.", order: "Order: the house special, and he'll tell you how it should be made." },
+            kiki: { nick: 'Kiki', full: 'Keatlegile', bio: "Beetroot's other girlie in the group. Random, fun and quirky — the energy the table needs.", order: "Order: something off-menu, invented on the spot." },
+            dio: { nick: 'Dio', full: 'Brendon', bio: "The group's lowkey dude, with majestic hair. Says little, gets noticed anyway.", order: "Order: the usual — understated, never explained." },
+            buhle: { nick: 'Buhle', full: '', bio: "The deadbeat and education-obsessed one. Somehow always between deadlines and never without a textbook.", order: "Order: black coffee and a Learn, no breaks." },
+            sbosh: { nick: 'Sbosh', full: '', bio: "The deadbeat pro max and the baby. Youngest energy at the table, least likely to be on time.", order: "Order: the Laugh, extra loud." }
+        };
+
+        function navigate(pageId, memberId) {
+            if (btn && overlay) {
+                btn.setAttribute('aria-expanded', 'false');
+                overlay.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+
+            var pages = document.querySelectorAll('.page-section');
+            pages.forEach(function(p) { p.classList.remove('active'); });
+
+            if (pageId === 'profile' && memberId && profilesData[memberId]) {
+                var data = profilesData[memberId];
+                document.getElementById('prof-nick').innerText = data.nick;
+                document.getElementById('prof-full').innerText = data.full;
+                document.getElementById('prof-bio').innerText = data.bio;
+                document.getElementById('prof-order').innerText = data.order;
+                document.getElementById('prof-monogram').innerText = data.nick.charAt(0);
+                targetPage = document.getElementById('page-profile');
+            } else {
+                targetPage = document.getElementById('page-' + pageId);
+            }
+            
+            if (targetPage) {
+                targetPage.classList.add('active');
+                window.scrollTo(0, 0);
+            }
+
+            var menuLinks = document.querySelectorAll('.overlay a');
+            menuLinks.forEach(function(link) { link.classList.remove('active'); });
+            var activeMenuLink = document.getElementById('nav-' + pageId);
+            if (activeMenuLink) activeMenuLink.classList.add('active');
+
+            if (pageId === 'photos') loadMemories();
+            if (pageId === 'facts') loadFacts();
+            if (pageId === 'login') checkUserLogin();
+            if (pageId === 'confessions') checkConfessionsAuth();
+        }
+
+        // --- 2. SUPABASE SETUP ---
+        var supabaseUrl = 'https://yssyfxwvcdmqlulqsiem.supabase.co';
+        var supabaseKey = 'sb_publishable_vEBQ5ObCGj5yotPFao4CXw_mqnQyVSf';
+        var client = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+        // --- 3. CALENDAR COUNTDOWN ---
+        var birthdays = [
+            { name: 'Beetroot', month: 0, day: 7, gender: 'girl' }, { name: 'Sbosh', month: 0, day: 29, gender: 'boy' },
+            { name: 'Max', month: 2, day: 3, gender: 'boy' }, { name: 'Buhle', month: 6, day: 18, gender: 'boy' },
+            { name: 'Siphamandla', month: 8, day: 11, gender: 'boy' }, { name: 'Dio', month: 8, day: 14, gender: 'boy' },
+            { name: 'Kiki', month: 8, day: 16, gender: 'girl' }, { name: 'Lebo', month: 10, day: 9, gender: 'boy' },
+            { name: 'Nova', month: 10, day: 11, gender: 'boy' }
+        ];
+
+        function updateCountdown() {
+            var now = new Date(); var currentYear = now.getFullYear();
+            var nextBday = null; var closestDiff = Infinity; var nextName = ""; var nextGender = "";
+            for (var i = 0; i < birthdays.length; i++) {
+                var b = birthdays[i];
+                var bdayDate = new Date(currentYear, b.month, b.day, 0, 0, 0);
+                if (bdayDate < now) bdayDate = new Date(currentYear + 1, b.month, b.day, 0, 0, 0);
+                var diff = bdayDate - now;
+                if (diff < closestDiff) { closestDiff = diff; nextBday = bdayDate; nextName = b.name; nextGender = b.gender; }
+            }
+            var days = Math.floor(closestDiff / (1000 * 60 * 60 * 24));
+            var hours = Math.floor((closestDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            var mins = Math.floor((closestDiff % (1000 * 60 * 60)) / (1000 * 60));
+            var secs = Math.floor((closestDiff % (1000 * 60)) / 1000);
+            document.getElementById('next-bday-name').innerText = nextName + "'s Birthday";
+            document.getElementById('days').innerText = days < 10 ? '0' + days : days;
+            document.getElementById('hours').innerText = hours < 10 ? '0' + hours : hours;
+            document.getElementById('mins').innerText = mins < 10 ? '0' + mins : mins;
+            document.getElementById('secs').innerText = secs < 10 ? '0' + secs : secs;
+            var timerNums = document.querySelectorAll('.timer-num');
+            for (var j = 0; j < timerNums.length; j++) {
+                if (nextGender === 'boy') { timerNums[j].classList.remove('grad-girl'); timerNums[j].classList.add('grad-boy'); }
+                else { timerNums[j].classList.remove('grad-boy'); timerNums[j].classList.add('grad-girl'); }
+            }
+        }
+        setInterval(updateCountdown, 1000);
+
+        // --- 4. PHOTO BOOTH LOGIC ---
+        async function loadMemories() {
+            var { data, error } = await client.from('memories').select('*').order('created_at', { ascending: false });
+            var grid = document.getElementById('memory-grid');
+            document.getElementById('loading-memories').style.display = 'none';
+            if (error) { grid.innerHTML = '<p style="color: #D32F2F;">Error loading: ' + error.message + '</p>'; return; }
+            if (data.length === 0) { grid.innerHTML = '<p style="font-style: italic; color: var(--text-muted);">No memories pinned yet.</p>'; return; }
+            var htmlString = '';
+            for (var i = 0; i < data.length; i++) {
+                htmlString += '<div class="polaroid"><img src="' + data[i].image_url + '" alt="' + data[i].title + '"><p class="polaroid-title">' + data[i].title + '</p></div>';
+            }
+            grid.innerHTML = htmlString;
+        }
+
+        async function checkAuth() {
+            var { data } = await client.auth.getUser();
+            if (data.user) document.getElementById('upload-box').style.display = 'block';
+            loadMemories();
+        }
+
+        document.getElementById('upload-btn').addEventListener('click', async () => {
+            var title = document.getElementById('memory-title').value;
+            var fileInput = document.getElementById('memory-image');
+            var file = fileInput.files[0];
+            var msg = document.getElementById('upload-msg');
+            var btn = document.getElementById('upload-btn');
+            if (!title || !file) { msg.style.color = '#D32F2F'; msg.innerText = 'Please provide a caption and choose an image.'; return; }
+            btn.innerText = 'Uploading...'; msg.innerText = '';
+            var fileName = Date.now() + '.' + file.name.split('.').pop();
+            var { data: uploadData, error: uploadError } = await client.storage.from('photos').upload(fileName, file);
+            if (uploadError) { msg.style.color = '#D32F2F'; msg.innerText = 'Upload failed: ' + uploadError.message; btn.innerText = 'Pin to the Wall'; return; }
+            var { data: urlData } = client.storage.from('photos').getPublicUrl(fileName);
+            var { error: dbError } = await client.from('memories').insert([{ title: title, image_url: urlData.publicUrl }]);
+            if (dbError) { msg.style.color = '#D32F2F'; msg.innerText = 'Database error: ' + dbError.message; }
+            else { msg.style.color = 'var(--accent-forest)'; msg.innerText = 'Memory pinned successfully!'; document.getElementById('memory-title').value = ''; fileInput.value = ''; loadMemories(); }
+            btn.innerText = 'Pin to the Wall';
+        });
+
+        // --- 5. FACTS LOGIC ---
+        async function loadFacts() {
+            var { data, error } = await client.from('facts').select('*').order('created_at', { ascending: false });
+            var list = document.getElementById('list-area');
+            document.getElementById('loading-facts').style.display = 'none';
+            document.getElementById('facts-area').style.display = 'block';
+            if (error) { list.innerHTML = '<p style="color: #D32F2F;">Error loading: ' + error.message + '</p>'; return; }
+            if (data.length === 0) { list.innerHTML = '<p style="font-style: italic; color: var(--text-muted);">No facts yet. Be the first to teach us something.</p>'; return; }
+            var htmlString = '';
+            for (var i = 0; i < data.length; i++) { htmlString += '<div class="fact-card"><p>' + data[i].content + '</p></div>'; }
+            list.innerHTML = htmlString;
+        }
+
+        document.getElementById('submit-fact-btn').addEventListener('click', async () => {
+            var text = document.getElementById('new-fact').value;
+            if (!text) return;
+            var btn = document.getElementById('submit-fact-btn');
+            btn.textContent = 'Posting...';
+            var { error } = await client.from('facts').insert([{ content: text }]);
+            if (error) { alert("Error posting: " + error.message); btn.textContent = 'Post Fact'; }
+            else { document.getElementById('new-fact').value = ''; btn.textContent = 'Post Fact'; loadFacts(); }
+        });
+
+        // --- 6. LOGIN LOGIC ---
+        var isSignUp = false;
+        var loginBtn = document.getElementById('login-action-btn');
+        var loginErr = document.getElementById('login-error');
+        var loginSuccess = document.getElementById('login-success');
+        var loginTitle = document.getElementById('form-title');
+        var confirmEmailField = document.getElementById('confirm-email-field');
+        var loginToggleLink = document.getElementById('login-toggle-link');
+
+        function checkUserLogin() {
+            err.style.display = 'none'; success.style.display = 'none';
+            isSignUp = false; loginTitle.textContent = 'Log In'; confirmEmailField.style.display = 'none'; loginBtn.textContent = 'Enter'; loginToggleLink.textContent = 'Need an account? Sign up';
+        }
+
+        loginToggleLink.addEventListener('click', function() {
+            isSignUp = !isSignUp;
+            loginErr.style.display = 'none'; loginSuccess.style.display = 'none';
+            if (isSignUp) { loginTitle.textContent = 'Create Account'; confirmEmailField.style.display = 'block'; loginBtn.textContent = 'Sign Up'; loginToggleLink.textContent = 'Already have an account? Log in'; }
+            else { loginTitle.textContent = 'Log In'; confirmEmailField.style.display = 'none'; loginBtn.textContent = 'Enter'; loginToggleLink.textContent = 'Need an account? Sign up'; }
+        });
+
+        loginBtn.addEventListener('click', async function() {
+            var email = document.getElementById('login-email').value;
+            var password = document.getElementById('login-password').value;
+            var confirmEmail = document.getElementById('login-confirm-email').value;
+            loginErr.style.display = 'none'; loginSuccess.style.display = 'none';
+            if (!email || !password) { loginErr.textContent = 'Please fill in all fields.'; loginErr.style.display = 'block'; return; }
+            if (isSignUp && email !== confirmEmail) { loginErr.textContent = 'Emails do not match.'; loginErr.style.display = 'block'; return; }
+            loginBtn.textContent = 'Checking...';
+            try {
+                if (isSignUp) {
+                    var { data, error } = await client.auth.signUp({ email: email, password: password });
+                    if (error) throw error;
+                    if (data.session) { navigate('confessions'); } else { loginSuccess.textContent = "Account created! You can now log in."; loginSuccess.style.display = 'block'; loginToggleLink.click(); loginBtn.textContent = 'Enter'; }
+                } else {
+                    var { data, error } = await client.auth.signInWithPassword({ email: email, password: password });
+                    if (error) throw error;
+                    navigate('confessions');
+                }
+            } catch (error) { loginErr.textContent = error.message || "Connection failed."; loginErr.style.display = 'block'; loginBtn.textContent = isSignUp ? 'Sign Up' : 'Enter'; }
+        });
+
+        // --- 7. CONFESSIONS LOGIC ---
+        async function checkConfessionsAuth() {
+            try {
+                var { data, error } = await client.auth.getUser();
+                if (error || !data.user) { navigate('login'); } else {
+                    document.getElementById('confessions-loading').style.display = 'none';
+                    document.getElementById('confessions-area').style.display = 'block';
+                    loadConfessions();
+                }
+            } catch (err) { document.getElementById('confessions-loading').innerHTML = '<span style="color: #D32F2F;">Error: ' + err.message + '</span>'; }
+        }
+
+        async function loadConfessions() {
+            var { data, error } = await client.from('confessions').select('*').order('created_at', { ascending: false });
+            var list = document.getElementById('confessions-list');
+            if (error) { list.innerHTML = '<p style="color: #D32F2F;">Error loading: ' + error.message + '</p>'; return; }
+            if (data.length === 0) { list.innerHTML = '<p style="font-style: italic; color: var(--text-muted);">No secrets yet. Be the first.</p>'; return; }
+            var htmlString = '';
+            for (var i = 0; i < data.length; i++) { htmlString += '<div class="confession-card"><div class="confession-date">' + new Date(data[i].created_at).toLocaleDateString() + '</div><p>' + data[i].content + '</p></div>'; }
+            list.innerHTML = htmlString;
+        }
+
+        document.getElementById('submit-confession-btn').addEventListener('click', async () => {
+            var text = document.getElementById('new-confession').value;
+            if (!text) return;
+            playSizzle();
+            var btn = document.getElementById('submit-confession-btn');
+            btn.textContent = 'Posting...';
+            var userResponse = await client.auth.getUser();
+            if (!userResponse.data.user) { alert("You got logged out."); navigate('login'); return; }
+            var { error } = await client.from('confessions').insert([{ content: text, user_id: userResponse.data.user.id }]);
+            if (error) { alert("Error posting: " + error.message); btn.textContent = 'Post Confession'; }
+            else { document.getElementById('new-confession').value = ''; btn.textContent = 'Post Confession'; loadConfessions(); }
+        });
+
+        document.getElementById('logout-btn').addEventListener('click', async () => {
+            await client.auth.signOut();
+            navigate('login');
+        });
+
+        function playSizzle() {
+            try {
+                var AudioContext = window.AudioContext || window.webkitAudioContext;
+                var ctx = new AudioContext();
+                var osc = ctx.createOscillator(); var gain = ctx.createGain();
+                osc.connect(gain); gain.connect(ctx.destination);
+                osc.type = 'sine'; osc.frequency.setValueAtTime(600, ctx.currentTime); osc.frequency.exponentialRampToValueAtTime(150, ctx.currentTime + 0.1);
+                gain.gain.setValueAtTime(0.1, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.1);
+                osc.start(); osc.stop(ctx.currentTime + 0.1);
+            } catch(e) {}
+        }
+
+        // Initial Load
+        updateCountdown();
+        checkAuth();
+    </script>
+</body>
+</html>
